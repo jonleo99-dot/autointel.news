@@ -1,53 +1,53 @@
 {
   "preview_version": "1.3",
-  "reporting_week": "2026-11-16 to 2026-11-22",
+  "reporting_week": "2026-11-23 to 2026-11-29",
   "metrics": {
-    "article_count": 545,
+    "article_count": 539,
     "ai_sample_count": 100,
-    "major_development_count": 3,
-    "cross_source_count": 4,
+    "major_development_count": 4,
+    "cross_source_count": 3,
     "emerging_trend_count": 3
   },
-  "executive_preview": "The clearest industry signal this week is a widening split between EV ambition and execution. Automakers are moving forward with domestic battery production, U.S. EV assembly, vehicle-to-grid programs and faster-charging products, but multiple programs remain constrained by software, infrastructure, regulatory limits, financial pressure and delayed launches.",
+  "executive_preview": "The strongest signal this week is a broadening of the industry's electrification middle ground. Volvo is upgrading its XC60 and XC90 plug-in hybrids to roughly 73–78 miles of electric range, while Toyota, Nissan, Geely and Hyundai are pursuing range-extended, battery-swapping or highly electrified products for markets where full battery-electric adoption remains uneven. This is not evidence that battery-electric vehicles are losing strategic importance; it indicates that automakers are widening the transition path and designing products around charging access, customer behavior and regional requirements.",
   "lead_development": {
     "type": "emerging_trend",
-    "title": "Automotive retail is shifting toward distributed, digital and experience-led transactions",
-    "what_happened": "Hertz is closing its dedicated used-car stores while emphasizing HertzCarSales.com, Amazon Autos, eBay and TestDrive+ at more than 300 rental locations. Carvana is expanding same-day delivery in Massachusetts, while wholesale used-vehicle prices were described as steady in the CBT News weekly roundup.",
-    "why_it_matters": "The evidence points to fewer dedicated retail footprints and more use of existing vehicle networks, digital merchandising and extended test-drive formats. Traditional dealers may face greater competition from asset-light sellers, but the model also reinforces the value of physical access, vehicle condition transparency and convenient delivery.",
+    "title": "Retail and service businesses are adapting to greater EV technical complexity",
+    "what_happened": "NAPA launched XR technician training and smart glasses; a battery-health model reported sub-1% laboratory estimation error; charging networks are expanding high-power hubs and automatic authentication.",
+    "why_it_matters": "The bottleneck is shifting from simply selling EVs to diagnosing, maintaining and explaining them. These are early signals, but they point to opportunities for dealers and independent repairers that can build battery-health, software and charging expertise.",
     "confidence": "medium",
-    "evidence_count": 3
+    "evidence_count": 4
   },
   "signals": [
     {
-      "title": "Domestic battery and EV production are moving from investment announcements into validation",
-      "teaser": "Ford began producing LFP battery cells at its Marshall, Michigan, facility and is shipping them for Fathom prototypes.",
+      "title": "Long-range plug-in hybrids are becoming a deliberate bridge to full electrification",
+      "teaser": "Volvo introduced substantially larger batteries and approximately 73–78 miles of electric range for updated XC60 and XC90 plug-in hybrids.",
       "confidence": "high",
-      "evidence_count": 3,
-      "signal_type": "Production strategy"
-    },
-    {
-      "title": "EV product timing is becoming a strategic liability",
-      "teaser": "Scout Motors began validation builds but confirmed that Traveler and Terra customer deliveries will not begin until 2028, roughly two years later than earlier production expectations.",
-      "confidence": "high",
-      "evidence_count": 2,
+      "evidence_count": 5,
       "signal_type": "Industry signal"
     },
     {
-      "title": "Used-vehicle depreciation is increasingly disconnected from new-car pricing",
-      "teaser": "Edmunds data showed the average three-year-old vehicle selling for $16,562 below its original sticker price in Q3, the widest gap in its records.",
-      "confidence": "high",
+      "title": "The U.S. EV market is gaining a more credible affordable entry point",
+      "teaser": "Cars.com data reported by CBT News identified 11 new EVs below $40,000, led by the 2027 Chevrolet Bolt at $28,995 including destination.",
+      "confidence": "medium",
       "evidence_count": 1,
       "signal_type": "Market signal"
+    },
+    {
+      "title": "Chinese automakers are pairing product expansion with localized manufacturing",
+      "teaser": "BYD agreed to assemble the Shark 6 plug-in pickup in Malaysia from early 2027.",
+      "confidence": "high",
+      "evidence_count": 2,
+      "signal_type": "Production strategy"
     }
   ],
   "decision_support_preview": {
     "downside": {
-      "title": "Software defects may increase recall frequency, service complexity and consumer skepticism toward EVs and connected vehicles.",
-      "teaser": "Recalls involving Acura braking, Ford Transit body controls and BMW high-voltage software occurred alongside reported Tesla driver-assistance crashes."
+      "title": "Tariff and rare-earth policy changes could raise costs or disrupt EV and hybrid component supply.",
+      "teaser": "The proposed U.S."
     },
     "upside": {
-      "title": "Build retail strategies around affordable hybrids and entry-level EVs rather than relying exclusively on premium electrification.",
-      "teaser": "Hyundai is maintaining an affordable Elantra strategy, Toyota is expanding hybrids into pickups, Subaru is applying hybrid power to an off-road model, and Volkswagen reports strong demand for lower-priced EVs."
+      "title": "Build dealer capability around long-range PHEV education and home-charging conversion.",
+      "teaser": "Volvo's new XC60 and XC90 can cover much more daily driving electrically while retaining gasoline range."
     }
   },
   "full_briefing_includes": [
@@ -58,8 +58,8 @@
     "A forward watchlist and the private audio briefing"
   ],
   "generated_from": {
-    "generated_at": "2026-11-23T11:03:13.914264+00:00",
-    "article_count": 545,
+    "generated_at": "2026-11-30T11:05:38.430141+00:00",
+    "article_count": 539,
     "ai_sample_count": 100
   }
 }
