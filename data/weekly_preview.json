@@ -1,53 +1,53 @@
 {
   "preview_version": "1.3",
-  "reporting_week": "2026-11-23 to 2026-11-29",
+  "reporting_week": "2026-11-30 to 2026-12-06",
   "metrics": {
-    "article_count": 539,
+    "article_count": 547,
     "ai_sample_count": 100,
-    "major_development_count": 4,
-    "cross_source_count": 3,
+    "major_development_count": 3,
+    "cross_source_count": 4,
     "emerging_trend_count": 3
   },
-  "executive_preview": "The strongest signal this week is a broadening of the industry's electrification middle ground. Volvo is upgrading its XC60 and XC90 plug-in hybrids to roughly 73–78 miles of electric range, while Toyota, Nissan, Geely and Hyundai are pursuing range-extended, battery-swapping or highly electrified products for markets where full battery-electric adoption remains uneven. This is not evidence that battery-electric vehicles are losing strategic importance; it indicates that automakers are widening the transition path and designing products around charging access, customer behavior and regional requirements.",
+  "executive_preview": "The strongest signal this week is a widening competitive gap between established automakers and faster-moving Chinese EV companies, particularly in price, charging capability, product breadth and localization. BYD cut the Tang EV’s starting price by approximately 16.5% shortly after opening preorders, while Chinese brands continued expanding their European manufacturing and retail footprints. European premium brands, by contrast, are facing sharp sales pressure in China as domestic electrified products displace imported combustion SUVs.",
   "lead_development": {
     "type": "emerging_trend",
-    "title": "Retail and service businesses are adapting to greater EV technical complexity",
-    "what_happened": "NAPA launched XR technician training and smart glasses; a battery-health model reported sub-1% laboratory estimation error; charging networks are expanding high-power hubs and automatic authentication.",
-    "why_it_matters": "The bottleneck is shifting from simply selling EVs to diagnosing, maintaining and explaining them. These are early signals, but they point to opportunities for dealers and independent repairers that can build battery-health, software and charging expertise.",
+    "title": "Automotive brands are using motorsport and enthusiast products to preserve differentiation during powertrain transition",
+    "what_happened": "McLaren’s 750S successor will use a hybrid V6 rather than a V8, while Mercedes, Toyota, BMW and Nissan continue introducing limited, high-performance or enthusiast-focused products. The Acura Integra manual and MDX Type S changes show that this strategy is selective rather than universally expanding.",
+    "why_it_matters": "Performance branding remains a tool for protecting emotional value and margins even as mainstream vehicles become more electrified. It is unlikely to offset mass-market economics, but it can support brand identity and collector demand.",
     "confidence": "medium",
-    "evidence_count": 4
+    "evidence_count": 5
   },
   "signals": [
     {
-      "title": "Long-range plug-in hybrids are becoming a deliberate bridge to full electrification",
-      "teaser": "Volvo introduced substantially larger batteries and approximately 73–78 miles of electric range for updated XC60 and XC90 plug-in hybrids.",
+      "title": "Chinese EV competition is shifting from product imitation to price, scale and local presence",
+      "teaser": "BYD reduced the starting price of its new Tang electric SUV by about $5,500, or approximately 16.5%, only 11 days after preorders opened.",
       "confidence": "high",
-      "evidence_count": 5,
+      "evidence_count": 6,
       "signal_type": "Industry signal"
     },
     {
-      "title": "The U.S. EV market is gaining a more credible affordable entry point",
-      "teaser": "Cars.com data reported by CBT News identified 11 new EVs below $40,000, led by the 2027 Chevrolet Bolt at $28,995 including destination.",
+      "title": "Premium automakers are losing ground in China as demand moves toward domestic electrified products",
+      "teaser": "Coverage reported declining China sales exposure for JLR, Porsche, Mercedes-Benz and Audi, alongside a sharp fall in European imports and heavy discounting on some premium EVs.",
       "confidence": "medium",
       "evidence_count": 1,
       "signal_type": "Market signal"
     },
     {
-      "title": "Chinese automakers are pairing product expansion with localized manufacturing",
-      "teaser": "BYD agreed to assemble the Shark 6 plug-in pickup in Malaysia from early 2027.",
+      "title": "Automakers are reinforcing a multi-energy strategy rather than committing exclusively to EVs",
+      "teaser": "Kia introduced a lower-priced Seltos Hybrid, Honda expanded the Accord lineup with more hybrid variants, Subaru added a Forester Wilderness Hybrid, and Jeep is planning a future Renegade with combustion and electric powertrains.",
       "confidence": "high",
-      "evidence_count": 2,
-      "signal_type": "Production strategy"
+      "evidence_count": 5,
+      "signal_type": "Industry signal"
     }
   ],
   "decision_support_preview": {
     "downside": {
-      "title": "Tariff and rare-earth policy changes could raise costs or disrupt EV and hybrid component supply.",
-      "teaser": "The proposed U.S."
+      "title": "Dealer inventory losses from rapid used-diesel depreciation",
+      "teaser": "Diesel demand, values and selling speed are all reported to be weakening in the UK."
     },
     "upside": {
-      "title": "Build dealer capability around long-range PHEV education and home-charging conversion.",
-      "teaser": "Volvo's new XC60 and XC90 can cover much more daily driving electrically while retaining gasoline range."
+      "title": "Increase hybrid inventory and customer education where charging access is limited",
+      "teaser": "Multiple mainstream manufacturers are adding affordable hybrids, while cited market data shows rising hybrid availability and consideration."
     }
   },
   "full_briefing_includes": [
@@ -58,8 +58,8 @@
     "A forward watchlist and the private audio briefing"
   ],
   "generated_from": {
-    "generated_at": "2026-11-30T11:05:38.430141+00:00",
-    "article_count": 539,
+    "generated_at": "2026-12-07T11:04:44.471429+00:00",
+    "article_count": 547,
     "ai_sample_count": 100
   }
 }
