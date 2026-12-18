@@ -327,6 +327,49 @@
     .signal-proof { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--line-soft); color: var(--ink-soft); font: 500 9px/1.5 "IBM Plex Mono", monospace; letter-spacing: .055em; text-transform: uppercase; }
     .signal-proof strong { color: var(--amber); font-weight: 600; }
 
+    .market-pulse-launch {
+      max-width: 42ch;
+      margin: 22px 0 0;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      color: var(--dim);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .market-pulse-launch a, .market-pulse-access {
+      color: var(--cyan);
+      font-weight: 600;
+      text-underline-offset: .22em;
+    }
+    .market-pulse-launch a:hover, .market-pulse-access:hover { text-decoration: underline; }
+    .market-pulse-launch span { display: block; margin-top: 4px; }
+    .market-pulse-panel {
+      display: grid;
+      grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr);
+      gap: clamp(24px,4vw,54px);
+      align-items: start;
+      padding: clamp(24px,4vw,44px);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--cyan);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, var(--cyan-soft), transparent 42%), var(--panel);
+    }
+    .market-pulse-panel h2 {
+      margin: 14px 0 0;
+      font-size: clamp(27px,3.6vw,44px);
+      line-height: 1.08;
+      letter-spacing: -.035em;
+      text-wrap: balance;
+    }
+    .market-pulse-copy p { margin-bottom: 14px; color: var(--ink-soft); }
+    .market-pulse-copy p:last-of-type {
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      color: var(--dim);
+      font-size: 14px;
+    }
+    .market-pulse-access { display: inline-block; font-size: 14px; }
+
     .deep-dive { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr); align-items: stretch; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); box-shadow: var(--shadow); }
     .deep-intro { display: flex; flex-direction: column; justify-content: center; padding: 44px; background: linear-gradient(150deg, rgba(242,169,59,.14), transparent 55%), var(--panel-2); }
     .deep-intro h2 { max-width: 690px; margin: 17px 0 19px; font-size: clamp(34px,3.35vw,46px); line-height: 1.03; letter-spacing: -.043em; text-wrap: balance; }
@@ -408,6 +451,7 @@
       .evidence-intro, .evidence-stat { border-bottom: 1px solid var(--line); }
       .signal-grid { grid-template-columns: 1fr; }
       .signal-card { min-height: 0; }
+      .market-pulse-panel { grid-template-columns: 1fr; }
       .deep-dive, .access-panel { grid-template-columns: 1fr; }
       .access-action { border-top: 1px solid var(--line); border-left: 0; }
       .listen-card { grid-template-columns: 1fr; }
@@ -764,6 +808,8 @@
       const metrics = data.metrics || {};
       const lead = data.lead_development || {};
       const signals = Array.isArray(data.signals) ? data.signals : [];
+      const marketPulse = data.market_pulse_preview;
+      const hasMarketPulse = Boolean(marketPulse && marketPulse.headline && marketPulse.observation);
       const decision = data.decision_support_preview || {};
       const downside = decision.downside || {};
       const upside = decision.upside || {};
@@ -791,6 +837,10 @@
               <p class="hero-deck">AutoIntel connects reporting across manufacturers, dealers, technology, policy and markets—so you can see what changed, why it matters and what may change&nbsp;next.</p>
               <button type="button" class="button button-primary ml-onclick-form" id="weekly-signup" onclick="window.ml('show', 'EQNBDs', true)" aria-haspopup="dialog" data-track-location="weekly_hero_newsletter">Get the Free Weekly Preview →</button>
               <p class="hero-note">$0 · Delivered every Monday · Unsubscribe anytime</p>
+              ${hasMarketPulse && marketPulse.launch === true ? `
+                <p class="market-pulse-launch"><a href="#market-pulse">Introducing Market Pulse ↓</a>
+                  <span>Used-car pricing, inventory, and what they mean for dealers and investors.</span>
+                </p>` : ''}
             </div>
           </div>
         </section>
@@ -819,11 +869,28 @@
           </div>
         </section>
         <nav class="edition-nav" aria-label="Jump through this weekly edition">
-          <div class="shell"><span class="edition-nav-label">Free Weekly Preview</span><a href="#signals">Three signals</a><a href="#deep-dive">Deep dive</a><a href="#decision">Risk + opportunity</a><a href="#access">Full Briefing · $9.99</a><a href="#listen">Listen</a></div>
+          <div class="shell"><span class="edition-nav-label">Free Weekly Preview</span><a href="#signals">Three signals</a>${hasMarketPulse ? '<a href="#market-pulse">Market Pulse</a>' : ''}<a href="#deep-dive">Deep dive</a><a href="#decision">Risk + opportunity</a><a href="#access">Full Briefing · $9.99</a><a href="#listen">Listen</a></div>
         </nav>
         <section class="section anchor-section" id="signals">
           <div class="shell"><div class="section-head reveal"><div><div class="section-kicker">Intelligence nuggets</div><h2>Three signals carrying the&nbsp;week.</h2></div><p>Each signal is supported across multiple reports. The point is not to repeat the headlines—it is to show where separate developments are beginning to converge.</p></div><div class="signal-grid">${renderSignals(signals)}</div></div>
         </section>
+        ${hasMarketPulse ? `
+        <section class="section anchor-section" id="market-pulse" aria-labelledby="market-pulse-title">
+          <div class="shell">
+            <article class="market-pulse-panel reveal">
+              <header>
+                <div class="section-kicker">Market Pulse</div>
+                <h2 id="market-pulse-title">${esc(marketPulse.headline)}</h2>
+              </header>
+              <div class="market-pulse-copy">
+                <p>${esc(marketPulse.observation)}</p>
+                <p>${esc(marketPulse.takeaway)}</p>
+                <p>${esc(marketPulse.paid_hook)}</p>
+                <a class="market-pulse-access" href="#access">Explore the Full Briefing ↓</a>
+              </div>
+            </article>
+          </div>
+        </section>` : ''}
         <section class="section anchor-section" id="deep-dive">
           <div class="shell"><article class="deep-dive reveal"><div class="deep-intro"><div class="section-kicker">One analysis unlocked · Free Weekly Preview</div><h2>${esc(lead.title || 'One development worth understanding now')}</h2><p>${esc(data.executive_preview || '')}</p><span class="evidence-pill">${evidenceCount ? evidenceCount + ' supporting report' + (evidenceCount === 1 ? '' : 's') : 'Evidence developing'}${confidence ? ' · ' + esc(confidence) + ' confidence' : ''}</span></div><div class="deep-body">${lead.what_happened ? '<div class="analysis-block"><strong>What happened</strong><p>' + esc(lead.what_happened) + '</p></div>' : ''}${lead.why_it_matters ? '<div class="analysis-block"><strong>Why it matters</strong><p>' + esc(lead.why_it_matters) + '</p></div>' : ''}<div class="analysis-block operator"><strong>Two distinct products</strong><p>The AutoIntel Weekly Preview is free. The AutoIntel Full Briefing is the separate paid subscriber edition with complete evidence, implications and the forward watchlist.</p></div></div></article></div>
         </section>
@@ -841,6 +908,9 @@
       document.getElementById('main').hidden = false;
       document.getElementById('weeklyFooter').hidden = false;
       installInteractions();
+      if (hasMarketPulse && window.location.hash === '#market-pulse') {
+        document.getElementById('market-pulse').scrollIntoView();
+      }
     }
 
     function installInteractions() {
