@@ -1,0 +1,39 @@
+name: Optimize generated homepage
+on:
+  push:
+    branches: [main]
+    paths: [index.html]
+  workflow_dispatch:
+
+concurrency:
+  group: optimize-homepage
+  cancel-in-progress: true
+
+jobs:
+  optimize:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Prepare the static site and the active story's WebP copies
+        run: |
+          python3 _tools/optimize_homepage.py
+          git add -- index.html 'assets/images/hero-*.webp'
+          git diff --cached --stat
+      - name: Publish only changed files and rebuild Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Optimize generated homepage and daily artwork"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # Pushes made by the job token do not automatically start another build.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
