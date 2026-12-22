@@ -1,53 +1,53 @@
 {
   "preview_version": "1.3",
-  "reporting_week": "2026-12-07 to 2026-12-13",
+  "reporting_week": "2026-12-14 to 2026-12-20",
   "metrics": {
-    "article_count": 581,
+    "article_count": 571,
     "ai_sample_count": 100,
     "major_development_count": 4,
     "cross_source_count": 4,
     "emerging_trend_count": 3
   },
-  "executive_preview": "The clearest industry shift this week is not a single technology announcement but a widening gap between electrification ambition and profitable, usable adoption. Ford's planned Cologne closure, reportedly tied to weak EV demand, low plant utilization and regulatory pressure, contrasts with Lexus and Honda moving more models toward hybrid-only lineups rather than relying exclusively on battery-electric vehicles. Product strategy is becoming more segmented: affordable, lightweight EVs are emerging for urban use, while hybrids remain central in larger vehicles and markets where charging access or affordability is constrained.",
+  "executive_preview": "The strongest signal this week is not a retreat from electrification, but a restructuring of how it is pursued. UK automakers are collectively seeking a less demanding ZEV mandate, while product and infrastructure investment continues: BYD is deploying 1,500kW charging, Hyundai and GM are improving charger access, and manufacturers are using cheaper LFP batteries and localized platforms to reduce EV costs. At the same time, Chinese competition is moving upmarket and demonstrating capability in performance, software and charging, even as governments raise barriers to Chinese vehicle sales.",
   "lead_development": {
     "type": "emerging_trend",
-    "title": "Vehicle software is becoming both a competitive advantage and a warranty-quality risk.",
-    "what_happened": "Volkswagen is considering Xpeng-assisted electronic architecture, Google is expanding Gemini and widgets in Android Auto, while BYD owners report reduced motor power after OTA updates. China is proposing more stringent validation requirements after concerns about rapidly deployed vehicle technologies.",
-    "why_it_matters": "Software capability can differentiate vehicles, but OTA changes that alter performance or safety-related functions could create customer dissatisfaction, regulatory exposure and residual-value uncertainty. The industry is moving toward more centralized software while simultaneously confronting the need for slower validation.",
-    "confidence": "medium",
+    "title": "Automakers are separating vehicle electrification from emotional driving appeal",
+    "what_happened": "BMW is developing an electric M3 focused on four-motor dynamics, Mercedes-AMG launched a 671bhp electric GLC 53 with simulated shifts and sound, and Peugeot is considering an 805bhp tri-motor e-T16. Lamborghini is also revising the Temerario’s engine sound after customer feedback.",
+    "why_it_matters": "Performance EVs are being positioned around control, sound, feedback and track durability rather than only horsepower. This may help manufacturers retain enthusiast customers during the transition, although the high prices and limited volumes mean the near-term retail impact is likely narrow.",
+    "confidence": "high",
     "evidence_count": 4
   },
   "signals": [
     {
-      "title": "Automakers Are Rebalancing Electrification Around Hybrids, Affordability and Use Case",
-      "teaser": "Lexus plans to remove gas-only powertrains from four additional models, following the hybrid-only ES and NX.",
+      "title": "UK Automakers Escalate Pressure for ZEV-Mandate Reform",
+      "teaser": "The SMMT said approximately 20 automakers and suppliers, including Volkswagen Group, Toyota, BMW, Hyundai and Kia, are calling for urgent reform of the UK ZEV mandate.",
       "confidence": "high",
-      "evidence_count": 3,
+      "evidence_count": 2,
       "signal_type": "Industry signal"
     },
     {
-      "title": "China's Automotive Technology Advantage Is Being Exported Through Partnerships and Electronic Architecture",
-      "teaser": "Volkswagen is evaluating the China Electronic Architecture developed with Xpeng for future European models, including the Golf.",
+      "title": "Audi Localizes U.S. SUV Production Through Scout",
+      "teaser": "Audi confirmed a rugged, North America-focused SUV using Scout Motors’ body-on-frame platform and assembled at Scout’s South Carolina plant from around 2030.",
       "confidence": "high",
-      "evidence_count": 3,
-      "signal_type": "Industry signal"
+      "evidence_count": 4,
+      "signal_type": "Production strategy"
     },
     {
-      "title": "Affordable and Lightweight EVs Are Re-emerging as a Product Strategy",
-      "teaser": "Suzuki is bringing a small, approximately one-tonne Ignis EV to Europe, while Prism proposes a new small-EV architecture claiming lower weight, lower battery requirements and build-cost savings.",
-      "confidence": "medium",
-      "evidence_count": 3,
+      "title": "Used EV Values Recover While Residual-Value Risk Remains",
+      "teaser": "Cox Automotive data cited in the dataset shows UK used-EV auction prices rising 26% month over month in November to £17,185, with year-to-date values up 5% to £14,041.",
+      "confidence": "high",
+      "evidence_count": 2,
       "signal_type": "Industry signal"
     }
   ],
   "decision_support_preview": {
     "downside": {
-      "title": "Dedicated EV manufacturing capacity may remain underutilized where pricing and charging constraints suppress demand.",
-      "teaser": "Ford cited weak EV demand, high costs and regulatory disconnects in the Cologne closure; the Charger EV is reported among the oldest leftover inventory."
+      "title": "Regulatory whiplash could disrupt EV pricing, investment and dealer planning.",
+      "teaser": "The UK industry is requesting lower ZEV targets while eVED implementation and EU policy changes remain under debate."
     },
     "upside": {
-      "title": "Build a more selective hybrid and EV inventory strategy around customer use cases.",
-      "teaser": "Hybrid-only product expansion is accelerating, while smaller EVs and aggressive EV financing are targeting affordability and urban use."
+      "title": "Increase disciplined used-EV retailing rather than avoiding the segment.",
+      "teaser": "Used-EV auction values and reported turn rates improved, while battery-health certification and lower running costs are supporting buyer confidence."
     }
   },
   "full_briefing_includes": [
@@ -58,8 +58,15 @@
     "A forward watchlist and the private audio briefing"
   ],
   "generated_from": {
-    "generated_at": "2026-12-14T11:06:21.575692+00:00",
-    "article_count": 581,
+    "generated_at": "2026-12-21T12:26:38.622726+00:00",
+    "article_count": 571,
     "ai_sample_count": 100
+  },
+  "market_pulse_preview": {
+    "headline": "Used-car inventory grew while the under-$15,000 tier shrank",
+    "observation": "In Cox Automotive’s November 2026 U.S. dealer data, used cars under $15,000 had 37 days of supply versus about 53 days overall. The under-$15,000 tier made up 16% of inventory, down from 19.9% a year earlier.",
+    "takeaway": "An overall inventory increase can hide a thinner selection for shoppers with a firm budget. A dealer’s availability by price tier deserves a separate look.",
+    "paid_hook": "See what the split could mean for CarMax (KMX) and Copart (CPRT) through its ACV auction business, plus what to watch in January’s wholesale report.",
+    "launch": true
   }
 }
