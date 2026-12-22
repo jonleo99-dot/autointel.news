@@ -2,7 +2,10 @@ name: Optimize generated homepage
 on:
   push:
     branches: [main]
-    paths: [index.html]
+    paths:
+      - index.html
+      - _tools/optimize_homepage.py
+      - .github/workflows/optimize-homepage.yml
   workflow_dispatch:
 
 concurrency:
@@ -20,6 +23,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
+      - name: Check WebP support
+        run: |
+          if ! command -v magick >/dev/null && ! command -v convert >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends imagemagick
+          fi
+          tool=$(command -v magick || command -v convert)
+          "$tool" -size 4x4 xc:white "$RUNNER_TEMP/test.webp"
+          "$tool" "$RUNNER_TEMP/test.webp" -format '%m %wx%h\n' info:
       - name: Prepare the static site and the active story's WebP copies
         run: |
           python3 _tools/optimize_homepage.py
@@ -32,8 +44,13 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch origin main
+          if ! git diff --quiet HEAD origin/main -- index.html; then
+            echo 'A newer edition has arrived. Its own job will handle it.'
+            exit 0
+          fi
           git commit -m "Optimize generated homepage and daily artwork"
-          git pull --rebase origin main
+          git rebase origin/main
           git push origin HEAD:main
           # Pushes made by the job token do not automatically start another build.
           gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

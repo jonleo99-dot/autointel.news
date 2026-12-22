@@ -8,13 +8,13 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 FONTS = ROOT / "_includes/home-fonts.html"
 LOGO = "/assets/images/autointel-logo-mark-264.webp"
-DAILY = re.compile(r'<img src="(/assets/images/hero-[A-Za-z0-9_-]+\.png)"')
+DAILY = re.compile(r'<img src="(/assets/images/hero-[A-Za-z0-9_-]+\.(?:png|webp))"([^>]*)>')
 
 
 def daily_image(match):
     """Keep the archival/social PNG. Only rewrite the visible story image."""
-    src = match[1]
-    png = ROOT / src.lstrip("/")
+    src, attrs = match.groups()
+    png = (ROOT / src.lstrip("/")).with_suffix(".png")
     if not png.is_file() or png.is_symlink():
         return match[0]
     webp = png.with_suffix(".webp")
@@ -22,8 +22,8 @@ def daily_image(match):
     command = shutil.which("magick") or shutil.which("convert")
     if not command:
         raise RuntimeError("ImageMagick with WebP support is required")
-    size = subprocess.check_output([command, str(png), "-format", "%w", "info:"], text=True)
-    width = int(size)
+    size = subprocess.check_output([command, str(png), "-format", "%w %h", "info:"], text=True)
+    width, height = map(int, size.split())
     for target, options, quality in [(webp, [], "91"), (smaller, ["-resize", "900x>"], "90")]:
         if target.exists() or (target == smaller and width <= 900):
             continue
@@ -35,11 +35,17 @@ def daily_image(match):
                 out.replace(target)
     if not webp.is_file():
         return match[0]
-    result = f'<img src="/assets/images/{webp.name}"'
+    # Preserve any custom responsive markup supplied by a different template.
+    if ' srcset=' in attrs and f'/{smaller.name} 900w,' not in attrs:
+        return match[0]
+    attrs = re.sub(r' (?:srcset|sizes|width|height)="[^"]*"', "", attrs)
+    result = f'<img src="/assets/images/{webp.name}" width="{width}" height="{height}"'
     if width > 900 and smaller.is_file():
+        auto = "auto, " if 'loading="lazy"' in attrs else ""
         result += (f' srcset="/assets/images/{smaller.name} 900w, /assets/images/{webp.name} {width}w"'
-                   ' sizes="(max-width: 760px) calc(100vw - 30px), (max-width: 880px) calc(100vw - 42px), 520px"')
-    return result
+                   f' sizes="{auto}(max-width: 760px) calc(100vw - 30px), '
+                   '(max-width: 880px) calc(100vw - 42px), 464px"')
+    return result + attrs + ">"
 
 
 def optimize(html):
